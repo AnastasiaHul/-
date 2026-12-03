@@ -60,9 +60,7 @@ public abstract class BookingManagementTestBase
         mockExcursions.Setup(x => x.ListForTripAsync(It.IsAny<int>())).ReturnsAsync(new List<ExcursionReservation>());
         SetupExpenses();
 
-        mockExpenses.Setup(x => x.AddAsync(It.IsAny<Expense>()))
-            .Callback<Expense>(e => addedExpenses.Add(e))
-            .ReturnsAsync((Expense e) => e);
+        
     }
 
     /// <summary>Подорож користувача 1: сьогодні … сьогодні + 10 днів.</summary>
